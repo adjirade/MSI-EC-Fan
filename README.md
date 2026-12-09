@@ -1,5 +1,9 @@
 # MSI-EC-Fan
 
+<p align="center">
+  <img src="assets/icons/msi-ec-fan-icon-256.png" width="128" alt="MSI-EC-Fan logo">
+</p>
+
 `MSIFanSMC.kext` + `SSDT-MSI-FAN.aml` — publishes MSI laptop fan RPM to macOS
 as SMC fan slots, so iStat Menus (and the `SMCNvidiaGPUStatus` app) can display them.
 
