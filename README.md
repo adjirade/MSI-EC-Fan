@@ -105,6 +105,19 @@ Output: `MSIFanSMC.kext` (ad-hoc codesigned with `codesign -`, ready to inject) 
 3. Reboot. Check `sysctl kern.msifanctrl`; if `tempEC` is outside 40–90 C or all
    `0xFF`, the region set did not resolve (see `kern.msifanblk`).
 
+### Scripted install (`install.sh`)
+
+`install.sh` copies `MSIFanSMC.kext` and `SSDT-MSI-FAN.aml` to the mounted ESP, backs up
+`config.plist` and the files it replaces to `~/esp-backup-msifan-<date>/`, verifies both checksums
+and checks the `config.plist` entries without rewriting it.
+
+```bash
+sudo ./install.sh "/Volumes/NO NAME"
+```
+
+If the script warns that `ACPI > Add` or `Kernel > Add` has no entry, add it before rebooting.
+The script is also attached to the GitHub release.
+
 ## Limits
 
 - Only two fans (CPU, GPU), matching EC 1585 on this machine. Other MSI laptops may
