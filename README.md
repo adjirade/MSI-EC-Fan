@@ -7,6 +7,18 @@
 `MSIFanSMC.kext` + `SSDT-MSI-FAN.aml` — publishes MSI laptop fan RPM to macOS
 as SMC fan slots, so iStat Menus (and the `SMCNvidiaGPUStatus` app) can display them.
 
+## Tested device
+
+| | |
+|---|---|
+| Laptop | MSI Katana 15 B13VFK (MS-1585), EC firmware `1585` |
+| CPU | Intel Core i7-13620H — 6 P-cores + 4 E-cores, 10 cores / 16 threads |
+| Memory | 16 GB DDR5-5200 |
+| GPU | NVIDIA GeForce RTX 4060 Laptop GPU, 8 GB (AD107) |
+| Storage | 1 TB Samsung MZVL41T0HBLB NVMe SSD |
+| Display | 1920 × 1080, 144 Hz |
+| OS | macOS 26.7.3 (25G342), SMBIOS MacBookPro16,2 |
+
 ## Why needed
 
 This laptop's fan is not held by the GPU or Super I/O: both sit in the MSI embedded
@@ -58,6 +70,17 @@ Example:
 
 ```bash
 sysctl kern.msifanctrl kern.msifanrpm0 kern.msifanrpm1 kern.msifanboost
+```
+
+### Fan log (`tools/fan-log.sh`)
+
+`tools/fan-log.sh [duration_seconds] [interval_seconds]` samples the EC temperature, CPU/GPU fan RPM,
+GPU temperature, GPU power and CPU load, prints one line per sample and then the minimum, average and
+maximum values. Use it to compare a repaste, a lower package limit, a different refresh rate or a
+changed fan curve with numbers. It needs no root and does not write to the EC.
+
+```bash
+bash tools/fan-log.sh 300 10
 ```
 
 Values published to SMC: `FNum`, `F0Ac`, `F1Ac` (used by VirtualSMC for fan slots),
